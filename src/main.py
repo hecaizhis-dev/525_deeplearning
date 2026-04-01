@@ -7,7 +7,7 @@ if __name__=='__main__':
     #实验逻辑说明
     #Figure 1(基准实验)使用 CrossEntropyLoss学习率 2e-5Batch Size 16。 
     #Figure 2(损失函数对比)保持其他不变只换 Loss。 
-    #Figure 3&4(学习率敏感性)在figure 1条件下测试 [0.1,0.01,0.001,0.0001]。 
+    #Figure 3&4(学习率敏感性)在figure 1条件下测试 [0.001,0.0001,0.00001,0.00002]。 
     #Figure 5&6(批次大小影响)在figure 1条件下测试 [8,16,32,64,128]。
 
 
