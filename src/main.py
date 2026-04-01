@@ -36,8 +36,8 @@ if __name__=='__main__':
         del m  #删除模型引用
         torch.cuda.empty_cache() #清理显存
     
-    visualize_lr_sensitivity(lr_results,metric='train_loss',fig_num=3)
-    visualize_lr_sensitivity(lr_results,metric=['train_acc','test_acc'],fig_num=4)
+    visualize_sensitivity(lr_results,metric='train_loss',fig_num=3)
+    visualize_sensitivity(lr_results,metric=['train_acc','test_acc'],fig_num=4)
 
     # Figure 5 & 6 跑5种Batch Size的train_loss和test_acc+train_acc图
     bs_results={}
@@ -48,8 +48,8 @@ if __name__=='__main__':
         del m  #删除模型引用
         torch.cuda.empty_cache() #清理显存
 
-    visualize_lr_sensitivity(bs_results,metric='train_loss',fig_num=5)
-    visualize_lr_sensitivity(bs_results,metric=['train_acc','test_acc'],fig_num=6) 
+    visualize_sensitivity(bs_results,metric='train_loss',fig_num=5)
+    visualize_sensitivity(bs_results,metric=['train_acc','test_acc'],fig_num=6) 
 
 
     #结果对比存为csv放在output/csv里

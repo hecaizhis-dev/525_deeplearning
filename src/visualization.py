@@ -23,7 +23,7 @@ def visualize_model_performance(record,fig_num=1):
     plt.close()
 
 #画figure 3 4 5 6专用。metric分别用train_loss(谁收敛最快）和test_acc（谁最终表现最好）+train_acc跑一次
-def visualize_lr_sensitivity(record,metric='train_loss',fig_num=1):
+def visualize_sensitivity(record,metric='train_loss',fig_num=1):
     plt.figure(figsize=(10,6))
     
     #统一将指标转为列表处理，可以传入['train_acc','test_acc']

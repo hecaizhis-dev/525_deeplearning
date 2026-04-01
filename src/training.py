@@ -63,7 +63,7 @@ def create_loader(train_ds,test_ds,batch_size=8):
     )
     return train_loader,test_loader
 
-def define_training(lr=2e-5,func_name='MultiMarginLoss'):
+def define_training(lr=2e-5,func_name='CrossEntropyLoss'):
     model_name="ProsusAI/finbert"
     model=AutoModelForSequenceClassification.from_pretrained(
         model_name,

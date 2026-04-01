@@ -33,7 +33,7 @@ class f_dataset(Dataset):
             max_length=self.max_length,
             padding='max_length',
             truncation=True,
-            return_tensors='pt'#返回张 量Tensor而不是默认List
+            return_tensors='pt'#返回张量Tensor而不是默认List
         )
         #降维encoding(tokenizer)
         item={
