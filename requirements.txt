@@ -1,0 +1,11 @@
+# Deep learning & FinBERT
+torch>=2.1.0
+transformers>=4.36.0
+
+# Data & ML
+pandas>=2.0.0
+scikit-learn>=1.3.0
+
+# Training UX & plots
+tqdm>=4.66.0
+matplotlib>=3.8.0
