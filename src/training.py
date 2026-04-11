@@ -17,8 +17,8 @@ if torch.cuda.is_available():
     torch.backends.cudnn.allow_tf32=True
     torch.backends.cudnn.benchmark=True
 
-
-
+#CrossEntropy类别权重:负/中/正 
+_CE_WEIGHT=torch.tensor([2.67,0.56,1.18],dtype=torch.float32)
 
 def split_dataset(test_size=0.2):
     ds,tokenizer=pre_processing()
@@ -51,14 +51,14 @@ def create_loader(train_ds,test_ds,batch_size=8):
         train_ds,
         batch_size=batch_size,
         shuffle=True,
-        num_workers=4,
+        num_workers=8,
         pin_memory=pin,
     )
     test_loader=DataLoader(
         test_ds,
         batch_size=batch_size,
         shuffle=False,
-        num_workers=4,
+        num_workers=8,
         pin_memory=pin,
     )
     return train_loader,test_loader
@@ -76,7 +76,7 @@ def define_training(lr=2e-5,func_name='CrossEntropyLoss'):
     #定义优化器和损失函数
     opt=AdamW(model.parameters(),lr=lr)
     if func_name=='CrossEntropyLoss':#按照老师要求需要用不同损失函数进行对比
-        crit=torch.nn.CrossEntropyLoss()
+        crit=torch.nn.CrossEntropyLoss(weight=_CE_WEIGHT.to(device))
     elif func_name=='NLLLoss':#这个暂时没用上
         crit=torch.nn.NLLLoss()
     else:

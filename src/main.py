@@ -23,6 +23,7 @@ if __name__=='__main__':
     visualize_confusion_and_f1(model_1,test_loader)
 
 
+
     #Figure 2 换一个loss
     model_2,opt_2,crit_2= define_training(2e-5,'MultiMarginLoss')
     record_2=training(model_2,opt_2,crit_2,train_loader,test_loader,10)
