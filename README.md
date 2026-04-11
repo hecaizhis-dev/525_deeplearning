@@ -10,6 +10,7 @@ cds525课程作业项目：用 **FinBERT** 做金融文本情绪三分类（nega
 525_deeplearning/
 ├── src/
 │   ├── main.py              # 实验入口：Figure 1～6 与结果导出
+│   ├── best_results.py      # 扫参后最佳超参：单跑一遍曲线与混淆矩阵等
 │   ├── data_preprocessing.py # 数据集与 tokenizer
 │   ├── training.py          # 划分数据、训练与评估
 │   └── visualization.py     # 曲线图与预测对比表

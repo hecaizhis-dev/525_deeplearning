@@ -106,7 +106,7 @@ def visualize_confusion_and_f1(model,test_loader):
     cm_fig=ConfusionMatrixDisplay(confusion_matrix=cm,display_labels=[label[0],label[1],label[2]])
     plt.figure(figsize=(7,6))
     cm_fig.plot(cmap='Blues',values_format='d')
-    plt.title('Confusion Matrix (Baseline)')
+    plt.title('Confusion Matrix')
     plt.tight_layout()
     plt.savefig(f'output/graphs/model1_confusion_matrix.png')
     plt.close()
